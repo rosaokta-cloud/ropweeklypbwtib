@@ -13,4 +13,14 @@ class MahasiswaController extends Controller
         $datas = Mahasiswa::all();    
         return view('datamahasiswa', compact('datas')); //compact = function untuk mengirim data ke view
     }
+    public function tambahmahasiswa()
+    {
+        return view('tambahmahasiswa');
+    }
+
+    public function insertmahasiswa(Request $request)
+    {
+        Mahasiswa::create($request->all());
+        return redirect()->route('mahasiswa')->with('success', 'Data mahasiswa berhasil ditambahkan.');
+    }
 }
