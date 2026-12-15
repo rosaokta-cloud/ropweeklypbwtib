@@ -11,7 +11,7 @@
          <p>{{ session('success') }}</p>
     </div>
     @endif
-    <div class="border rounded overflow-hidden mt-4">
+    <div class="table-responsive border rounded mt-4">
         <table class="table table-striped mb-0">
             <thead>
                 <tr>
@@ -37,8 +37,8 @@
                 <td>{{$data->nohp}}</td>
                 <td><img src="{{$data->foto}}" alt="Foto" class="img-fluid" style="max-height: 100px;"></td>
                 <td>
-                    <button type="button" class="btn-solid theme-primary">Edit</button>
-                    <button type="button" class="btn-solid theme-danger">Hapus</button>
+                    <a href="/tampildata/{{$data->id}}" type="button" class="btn-solid theme-primary">Edit</a>
+                    <a href="/hapusdata/{{$data->id}}" type="button" class="btn-solid theme-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')">Hapus</a>
                 </td>
                 </tr>
                 @endforeach
