@@ -32,7 +32,7 @@
                         </div>
                         <div class="mb-3">
                             <label for="foto" class="form-label">Foto</label>
-                            <input type="text" class="form-control" id="foto" name="foto" aria-describedby="foto">
+                            <input type="file" accept="image/*" class="form-control" id="foto" name="foto" aria-describedby="foto">
                         </div>
                         <button type="submit" class="btn-solid theme-primary">Submit</button>
                         </form>

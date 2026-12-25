@@ -11,6 +11,15 @@
          <p>{{ session('success') }}</p>
     </div>
     @endif
+
+    <form action="{{route('mahasiswa')}}" method="GET" class="d-flex mt-3 mb-3">
+        <input type="text" name="search" value="{{ request('search') }}" class="form-control me-2" placeholder="Cari NIM/Nama Mahasiswa/Prodi">
+        <button type="submit" class="btn-solid theme-primary">Cari</button>
+        @if(request('search'))
+            <a href="{{ route('mahasiswa') }}" class="btn-solid theme-secondary ms-2">Reset</a>
+        @endif
+    </form>
+
     <div class="table-responsive border rounded mt-4">
         <table class="table table-striped mb-0">
             <thead>
@@ -26,24 +35,28 @@
                 </tr>
             </thead>
             <tbody>
-                <?php $no = 1; ?>
+
                 @foreach ($datas as $data)
                 <tr>
-                <td>{{$no++}}</td>
+                <th scope="row">{{$datas->firstItem() + $loop->index}}</th>
                 <td>{{$data->nama}}</td>
                 <td>{{$data->nim}}</td>
                 <td>{{$data->prodi}}</td>
                 <td>{{$data->email}}</td>
                 <td>{{$data->nohp}}</td>
-                <td><img src="{{$data->foto}}" alt="Foto" class="img-fluid" style="max-height: 100px;"></td>
+                <td><img src="{{ asset('images/' . $data->foto) }}" alt="Foto" class="img-fluid" style="max-height: 100px;"></td>
                 <td>
                     <a href="/tampildata/{{$data->id}}" type="button" class="btn-solid theme-primary">Edit</a>
                     <a href="/hapusdata/{{$data->id}}" type="button" class="btn-solid theme-danger" onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')">Hapus</a>
                 </td>
                 </tr>
                 @endforeach
-                <?php $no = 1; ?>
+
             </tbody>
         </table>
+
+        <div class="mt-3">
+            {{ $datas->links('pagination::bootstrap-5') }}
+        </div>
     </div>
 @endsection
