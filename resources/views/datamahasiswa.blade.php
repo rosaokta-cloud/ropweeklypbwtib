@@ -56,6 +56,12 @@
         </table>
 
         <div class="mt-3">
+            <p class="text-muted mb-2">
+                Menampilkan {{ $datas->firstItem() }}–{{ $datas->lastItem() }}
+                dari {{ $datas->total() }} data
+                — Halaman {{ $datas->currentPage() }} dari {{ $datas->lastPage() }}
+            </p>
+
             {{ $datas->links('pagination::bootstrap-5') }}
         </div>
     </div>
